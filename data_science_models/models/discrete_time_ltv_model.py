@@ -1,4 +1,4 @@
-from .discrete_time_engagement_model import DiscreteTimeRetentionModel
+from .discrete_time_engagement_model import DiscreteTimeEngagementModel
 
 import pandas as pd
 
@@ -16,7 +16,7 @@ class DiscreteTimeLTVModel:
         self.time_column_name = time_column_name
 
     def __init_models(self):
-        return {name: DiscreteTimeRetentionModel(*self.init_params) for name in self.model_names}
+        return {name: DiscreteTimeEngagementModel(*self.init_params) for name in self.model_names}
 
     def fit(self, data):
         """

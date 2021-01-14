@@ -1,2 +1,2 @@
-from .discrete_time_engagement_model import DiscreteTimeRetentionModel
+from .discrete_time_engagement_model import DiscreteTimeEngagementModel
 from .discrete_time_ltv_model import DiscreteTimeLTVModel
