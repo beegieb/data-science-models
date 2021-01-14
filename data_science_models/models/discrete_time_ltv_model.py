@@ -70,6 +70,6 @@ class DiscreteTimeLTVModel:
         )
         data['revenue_arppu'] = (
             (ts > self.max_observed_ts_) * data['engagement'] * self.scale_factors['arppu']
-            + (ts <= self.max_observed_ts_) * data['engagement'] * self.train_scales['arppu'].reindex(ts).fillna(0)
+            + (ts <= self.max_observed_ts_) * data['engagement'] * self.train_scales['arppu'].reindex(ts).fillna(0).values
         )
         return data
