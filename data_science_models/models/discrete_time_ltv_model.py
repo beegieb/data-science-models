@@ -48,7 +48,7 @@ class DiscreteTimeLTVModel:
                 ts, (data['spend_usd'].cumsum() / data['n_paying_users'].cumsum())
             ))
         )
-        
+
         self.max_observed_ts_ = max(ts)
 
         # Scale data for training sets
@@ -65,12 +65,16 @@ class DiscreteTimeLTVModel:
         data = pd.DataFrame({name: self.models[name].activity_rate(ts) * self.scale_factors[name]
                              for name in self.models})
         data['age'] = ts
-        data['revenue_arpau'] = (
-            (ts > self.max_observed_ts_) * data['engagement'] * self.scale_factors['arpau']
-            + (ts <= self.max_observed_ts_) * data['engagement'] * self.train_scales['arpau'].reindex(ts).fillna(0)
-        )
-        data['revenue_arppu'] = (
-            (ts > self.max_observed_ts_) * data['engagement'] * self.scale_factors['arppu']
-            + (ts <= self.max_observed_ts_) * data['engagement'] * self.train_scales['arppu'].reindex(ts).fillna(0).values
-        )
+        # data['revenue_arpau'] = (
+        #     (ts > self.max_observed_ts_) * data['engagement'] * self.scale_factors['arpau']
+        #     + (ts <= self.max_observed_ts_) * data['engagement'] * self.train_scales['arpau'].reindex(ts).fillna(0)
+        # )
+        # data['revenue_arppu'] = (
+        #     (ts > self.max_observed_ts_) * data['engagement'] * self.scale_factors['arppu']
+        #     + (ts <= self.max_observed_ts_) * data['engagement'] * self.train_scales['arppu'].reindex(ts).fillna(0).values
+        # )
+
+        data['revenue_arpau'] = data['engagement'] * self.scale_factors['arpau']
+        data['revenue_arppu'] = data['engagement'] * self.scale_factors['arppu']
+
         return data
