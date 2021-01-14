@@ -35,7 +35,8 @@ class DiscreteTimeLTVModel:
         #       approximations. Or provide the nescessary documentation so users are aware of the current
         #       limitations
         self.scale_factors['arpau'] = (data['spend_usd'].sum() / data['n_login'].sum())
-        self.scale_factors['arppu'] = (data['spend_usd'].sum() / data['n_paying_users'].sum()).mean()
+        # self.scale_factors['arppu'] = (data['spend_usd'].sum() / data['n_paying_users'].sum()).mean()
+        self.scale_factors['arppu'] = (data['spend_usd'].sum() / data['n_paying_users'].sum())
 
         self.train_scales['arpau'] = pd.Series(
             dict(zip(
@@ -47,7 +48,7 @@ class DiscreteTimeLTVModel:
                 ts, (data['spend_usd'].cumsum() / data['n_paying_users'].cumsum())
             ))
         )
-
+        
         self.max_observed_ts_ = max(ts)
 
         # Scale data for training sets
