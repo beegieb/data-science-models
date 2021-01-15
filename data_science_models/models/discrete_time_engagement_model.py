@@ -133,7 +133,7 @@ def simulate_trajectories(model, population_size, max_t, num_samples=100):
     )
 
 
-class DiscreteTimeRetentionModel:
+class DiscreteTimeEngagementModel:
     def __init__(self, alpha0, beta0, alpha1, beta1, fixed_t0=True):
         self.params = (alpha0, beta0, alpha1, beta1)
         self.fixed_t0 = fixed_t0
