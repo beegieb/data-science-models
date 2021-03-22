@@ -15,7 +15,7 @@ class EngagementModel:
     def __init_models(self):
         return {name: DiscreteTimeEngagementModel(*self.init_params) for name in self.columns}
 
-    def fit(self, data):
+    def fit(self, data, weights=None):
         """
         Note: This fit function only currently works assuming one cohort of data is used with only one time series
 
@@ -30,7 +30,13 @@ class EngagementModel:
         # Scale data for training sets
         train_data = data[self.columns] / scale_factors
 
-        self.models = {name: self.models[name].fit(ts[ts > 0], train_data[name][ts > 0]) for name in train_data}
+        if weights is not None:
+            weights = weights[ts > 0]
+
+        self.models = {
+            name: self.models[name].fit(ts[ts > 0], train_data[name][ts > 0], weights=weights)
+            for name in train_data
+        }
         self.scale_factors = scale_factors
         self.max_observed_ts = max_observed_ts
 
