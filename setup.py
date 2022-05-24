@@ -1,13 +1,12 @@
 from distutils.core import setup
 
-version = '1.0.3'
+version = '1.0.4'
 
 setup(
     name='data_science_models',
     packages=['data_science_models', 'data_science_models.models'],
     version=version,
     description='Python package for ML Models',
-    url='https://github.com/beegieb/data-science-models',
     keywords=['python', 'machine', 'learning', 'engagement', 'ltv', 'lifetime', 'value'],
     classifiers=[
         'Programming Language :: Python',
