@@ -24,8 +24,13 @@ def survival_rate(t, alpha0=1., beta0=1.):
     return s_t
 
 
+def activity_rate_conditioned_on_survival(alpha1, beta1):
+    return alpha1 / (alpha1 + beta1)
+
+
 def activity_rate(t, alpha0, beta0, alpha1, beta1):
-    return alpha1 / (alpha1 + beta1) * survival_rate(t, alpha0, beta0)
+    ar = activity_rate_conditioned_on_survival(alpha1, beta1)
+    return ar * survival_rate(t, alpha0, beta0)
 
 
 def log_survival_rate(t, alpha0, beta0):
@@ -124,13 +129,18 @@ def beta_binom_llk(n, k, a, b):
 def simulate_trajectories(model, population_size, max_t, num_samples=100):
     ts = np.arange(max_t + 1)
     rs = model.r(ts)
-    ar = model.activity_rate(ts)
+    ar = model.activity_conditioned_on_survival()
 
-    return np.exp(
+    samps = ar * np.exp(
         np.log(
             np.random.binomial(population_size, rs, (num_samples, rs.shape[0])) / population_size
         ).cumsum(axis=1)
     )
+
+    if model.fixed_t0:
+        samps[:, 0] = 1
+
+    return samps
 
 
 class DiscreteTimeEngagementModel:
@@ -172,9 +182,12 @@ class DiscreteTimeEngagementModel:
         """Returns the probability that a customer has survived until time t"""
         return vectorised_survival_rate(t, *self.params[:2])
 
+    def activity_conditioned_on_survival(self):
+        return self.alpha1 / (self.alpha1 + self.beta1)
+
     def activity_rate(self, t):
         """Returns the probability that a customer is active at time t"""
-        rate = self.alpha1 / (self.alpha1 + self.beta1) * self.survival_rate(t)
+        rate = self.activity_conditioned_on_survival() * self.survival_rate(t)
 
         if self.fixed_t0:
             rate[t == 0] = 1
